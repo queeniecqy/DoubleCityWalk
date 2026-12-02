@@ -1,0 +1,7 @@
+# 本機工具產生的資料
+.omc/
+.remember/
+.playwright-mcp/
+# 備份與原始行程檔（不需要上線）
+_backup/
+*.pdf

@@ -1,0 +1,127 @@
+/* 可自由擺放的元件：票卡、拍立得、便條 */
+/* 時光巴士票（參考南京舊公車票） */
+.tk-bus{width:22mm;height:58mm;background:#f2c7c0;color:#9c2c2a;border-radius:.8mm;font-family:var(--kai);box-shadow:0 .6mm 1.4mm rgba(0,0,0,.3);background-image:var(--noise)}
+.tk-bus.blue{background-color:#a8cbe0;color:#1d4b76}
+.tk-in{position:absolute;inset:1.1mm;border:.3mm solid currentColor;display:flex;flex-direction:column}
+.tk-head{text-align:center;font-size:7.5pt;font-weight:700;letter-spacing:.25em;border-bottom:.3mm solid currentColor;padding:.6mm 0}
+.tk-body{flex:1;display:flex}
+.tk-col{width:3.6mm;display:flex;flex-direction:column}
+.tk-col.l{border-right:.25mm solid currentColor}
+.tk-col.r{border-left:.25mm solid currentColor}
+.punch{position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:5pt;font-family:var(--hei);border-bottom:.2mm solid currentColor;cursor:pointer;user-select:none}
+.punch:last-child{border-bottom:0}
+.punch.punched::after{content:"";position:absolute;width:2.6mm;height:2.6mm;border-radius:50%;background:#e8dcc0;box-shadow:inset .3mm .3mm .6mm rgba(0,0,0,.55)}
+.tk-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1mm 0;text-align:center}
+.tk-co{font-size:5pt;line-height:1.3;font-family:var(--hei);font-weight:700}
+.tk-big{writing-mode:vertical-rl;font-size:13pt;font-weight:700;letter-spacing:.15em}
+.tk-code{font-size:6pt;font-family:var(--hei)}
+.tk-note{font-size:4.6pt;line-height:1.3}
+.tk-no{text-align:center;font-family:"Courier New",monospace;font-size:7pt;font-weight:700;color:#222;border-top:.3mm solid currentColor;letter-spacing:.1em;padding:.4mm 0}
+
+/* 臺鐵車票（參考名片式車票） */
+.tk-rail{width:58mm;height:31mm;background:#f1dc9c;color:#222;font-family:var(--kai);box-shadow:0 .6mm 1.4mm rgba(0,0,0,.3);padding:1.6mm 3mm;border-radius:.6mm;
+  background-image:var(--noise),radial-gradient(circle,rgba(200,140,40,.28) 0 .9mm,transparent 1mm),radial-gradient(circle,rgba(200,140,40,.18) 0 .5mm,transparent .6mm);background-size:auto,5mm 5mm,5mm 5mm;background-position:0 0,0 0,2.5mm 2.5mm}
+.tr-date{font-family:"Courier New",monospace;font-weight:700;color:#3b3f9a;font-size:9pt;text-align:center;letter-spacing:.1em}
+.tr-date.b{position:absolute;bottom:1.2mm;left:0;right:0}
+.tr-co{text-align:center;font-size:8pt;font-weight:700;letter-spacing:.15em;margin-top:.3mm}
+.tr-route{display:flex;align-items:baseline;justify-content:center;gap:1.4mm;margin-top:.6mm}
+.tr-route span{font-size:13pt;font-weight:700;letter-spacing:.2em}
+.tr-route small{font-size:7pt}
+.tr-route em{font-style:normal;font-size:8pt;margin:0 1mm}
+.tr-note{text-align:center;font-size:5.6pt;margin-top:.4mm}
+.tr-stamp{position:absolute;right:3mm;top:10mm;border:.35mm solid rgba(184,50,42,.75);color:rgba(184,50,42,.8);font-size:6pt;padding:.3mm 1mm;transform:rotate(-14deg);font-weight:700}
+.hole{position:absolute;left:3mm;bottom:3.5mm;width:2.4mm;height:2.4mm;border-radius:50%;background:#e8dcc0;box-shadow:inset .3mm .3mm .6mm rgba(0,0,0,.5)}
+
+/* 臺北公車票 */
+.tk-tpbus{width:38mm;background:#fbf2ea;box-shadow:0 .6mm 1.4mm rgba(0,0,0,.3);font-family:var(--kai);color:#c2306b;padding:1.4mm}
+.tb-frame{border:.5mm solid #c2306b;outline:.4mm solid #2f8a59;outline-offset:.6mm;padding:1.6mm;text-align:center;position:relative;background-image:radial-gradient(circle at 0 0,rgba(47,138,89,.35) 0 3mm,transparent 3.2mm),radial-gradient(circle at 100% 0,rgba(47,138,89,.35) 0 3mm,transparent 3.2mm),radial-gradient(circle at 0 100%,rgba(47,138,89,.35) 0 3mm,transparent 3.2mm),radial-gradient(circle at 100% 100%,rgba(47,138,89,.35) 0 3mm,transparent 3.2mm)}
+.tb-logo{font-size:8pt;color:#c2306b;line-height:1}
+.tb-co{font-size:6.5pt;color:#2f8a59;font-weight:700;letter-spacing:.1em}
+.tb-row{display:flex;align-items:center;justify-content:center;gap:1.2mm;margin:1mm 0}
+.tb-side{writing-mode:vertical-rl;font-size:5pt;color:#2f8a59}
+.tb-box{writing-mode:vertical-rl;border:.4mm solid #c2306b;background:rgba(194,48,107,.08);font-size:11pt;font-weight:700;padding:1.2mm .8mm;letter-spacing:.2em}
+.tb-no{font-family:"Courier New",monospace;font-weight:700;color:#c62828;font-size:8.5pt}
+.tb-price{font-size:7.5pt;font-weight:700}
+.tk-strip{display:flex;margin-top:1.2mm;border-top:.3mm dashed #c2306b;padding-top:.8mm;height:4.5mm;color:#c2306b}
+.tk-strip .punch{border:.2mm solid #c2306b;margin:0 .2mm;font-size:4.5pt;border-bottom:.2mm solid #c2306b}
+
+/* 南京舊火車票 */
+.tk-nj{width:58mm;height:25mm;background:#f5d6d0;color:#a3352f;font-family:var(--kai);box-shadow:0 .6mm 1.4mm rgba(0,0,0,.3);border-radius:.6mm;padding:1.2mm;
+  background-image:var(--noise),repeating-linear-gradient(0deg,rgba(163,53,47,.07) 0 .3mm,transparent .3mm 1mm)}
+.nj-in{position:absolute;inset:1.2mm;border:.3mm solid rgba(163,53,47,.6);display:flex}
+.nj-stamp{width:7mm;border-right:.3mm dotted rgba(163,53,47,.6);font-size:5.5pt;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a4fa0;line-height:1.2;text-align:center}
+.nj-main{flex:1;padding:1mm 2mm;display:flex;flex-direction:column;justify-content:space-between}
+.nj-route{display:flex;align-items:baseline;justify-content:center;gap:2mm;color:#222}
+.nj-route b{font-size:13pt;letter-spacing:.25em}
+.nj-route small{font-size:6.5pt}
+.nj-note{font-size:5.4pt;text-align:center;color:#222}
+.nj-foot{display:flex;gap:3mm;align-items:center;font-size:7pt;font-weight:700}
+.nj-no{margin-left:auto;font-family:"Courier New",monospace;color:#222}
+.nj-price{writing-mode:vertical-rl;border-left:.3mm dotted rgba(163,53,47,.6);font-size:6.5pt;padding:1mm .8mm;color:#222}
+
+/* 拍立得 & 便條 */
+.polaroid{width:44mm;background:#fdfcf7;padding:3mm 3mm 0;box-shadow:0 .8mm 1.8mm rgba(0,0,0,.32)}
+.polaroid::before{content:"";position:absolute;top:-3mm;left:50%;width:16mm;height:6mm;transform:translateX(-50%) rotate(-3deg);background:rgba(232,215,160,.75);box-shadow:0 .2mm .4mm rgba(0,0,0,.1)}
+.polaroid .photo{height:38mm;background-color:#2f2c29;background-image:none}
+.polaroid .ph-hint{color:#9a958c}
+.polaroid .cap{font-family:var(--wenkai);font-size:8pt;color:#444;text-align:center;min-height:11mm;padding:2mm 0 1mm}
+.note{width:40mm;min-height:20mm;background:#fff4bf;background-image:var(--noise);box-shadow:0 .6mm 1.4mm rgba(0,0,0,.25);padding:3.5mm 3mm 2mm;font-family:var(--wenkai);font-size:8.5pt;color:#444;line-height:1.6}
+.note::before{content:"";position:absolute;top:-2.5mm;left:4mm;width:12mm;height:5mm;background:rgba(170,205,190,.75);transform:rotate(-6deg)}
+
+/* ===== 自由元件基底（所有可拖曳、旋轉、縮放的東西都是 .blk） ===== */
+.blk{position:absolute;z-index:10;transform-origin:center}
+.blk.layer-bottom{z-index:1}
+
+/* 標題欄 */
+.blk-title .t-row{display:flex;align-items:center;gap:3mm}
+.blk-title .t-mark{font-style:normal;color:var(--red);font-size:11pt;line-height:1}
+.blk-title .t-main{font-family:var(--kai);font-weight:700;font-size:19pt;color:var(--ink);line-height:1.25;min-width:8mm}
+.blk-title .t-sub{font-size:7.5pt;color:var(--gray);margin-top:1mm;letter-spacing:.15em;padding-bottom:1.4mm;border-bottom:.5mm double var(--green)}
+
+/* 楷體 / 黑體文字框（data-v 切換外觀） */
+.blk-kai .ed,.blk-hei .ed{min-height:1.6em}
+.blk-kai .ed{font-family:var(--kai);font-size:10pt;line-height:1.85;color:var(--ink)}
+.blk-hei .ed{font-family:var(--hei);font-size:8.5pt;line-height:1.7;color:#1f1d1a}
+.blk-kai[data-v="quote"] .ed{font-style:italic;color:#837b70;padding-left:3mm;border-left:.6mm solid rgba(125,118,107,.35)}
+.blk-hei[data-v="quote"] .ed{color:#6f685c;padding-left:3mm;border-left:.6mm solid rgba(125,118,107,.35)}
+.blk-kai[data-v="box"] .ed,.blk-hei[data-v="box"] .ed{border:.3mm solid var(--green);border-radius:1.5mm;padding:2.5mm 3mm;background:rgba(255,255,255,.28)}
+.blk-kai[data-v="note"] .ed,.blk-hei[data-v="note"] .ed{background:rgba(255,255,255,.45);border:.3mm dashed var(--green);border-radius:1.5mm;padding:2mm 3mm}
+
+/* 小節標、頁眉 */
+.blk-sec .sec{margin:0}
+.blk-head .pg-head{width:100%}
+
+/* 相片框（含說明） */
+.blk-photo .pf{margin:0}
+.blk-photo .photo{height:42mm}
+
+/* 留念區、書寫線、蓋章圈、膠帶 */
+.blk-zone{border:.4mm dashed rgba(125,100,60,.55);border-radius:2mm}
+.blk-zone .zone-l{white-space:nowrap}
+.blk-lines .wl{height:100%;overflow:hidden}
+.blk-stamp .stp{width:100%}
+.blk-tape{height:7mm;background:rgba(232,215,160,.78);box-shadow:0 .2mm .5mm rgba(0,0,0,.18);
+  clip-path:polygon(0 8%,3% 0,6% 10%,9% 0,100% 0,97% 12%,100% 25%,97% 37%,100% 50%,97% 62%,100% 75%,97% 87%,100% 100%,9% 100%,6% 90%,3% 100%,0 92%,2% 75%,0 58%,2% 42%,0 25%,2% 12%)}
+.blk-tape.g{background:rgba(170,205,190,.78)}
+
+/* 字體覆寫（檢查面板「字體」按鈕寫入 data-f） */
+.ed[data-f="kai"]{font-family:var(--kai)!important}
+.ed[data-f="wenkai"]{font-family:var(--wenkai)!important}
+.ed[data-f="hei"]{font-family:var(--hei)!important}
+
+/* 紙面底色（頁面面板「底紋」） */
+.inner[data-bg="plain"]{background-color:#fffdf7;background-image:none;box-shadow:inset 0 0 0 .2mm rgba(0,0,0,.05)}
+.inner[data-bg="grid"]{background-color:#f7efd9;background-image:linear-gradient(rgba(31,122,87,.16) .25mm,transparent .25mm),linear-gradient(90deg,rgba(31,122,87,.16) .25mm,transparent .25mm);background-size:5mm 5mm}
+.inner[data-bg="ruled"]{background-color:#f7efd9;background-image:repeating-linear-gradient(transparent 0 6.3mm,rgba(110,85,45,.3) 6.3mm 6.6mm)}
+.inner[data-bg="dots"]{background-color:#f7efd9;background-image:radial-gradient(rgba(110,85,45,.4) .3mm,transparent .35mm);background-size:5mm 5mm}
+
+/* 相片（含圖片調整） */
+.photo img{transform-origin:center}
+.photo[data-sepia] img{filter:sepia(.55) contrast(1.05) brightness(.97)}
+
+/* ===== 台北來信：信紙樣式、圖片來源小字 ===== */
+.blk-kai[data-v="letter"] .ed{font-size:8.2pt;line-height:1.72;background:#fbf4de;border:.3mm solid #d3bf8c;border-left:1.2mm solid var(--red);border-radius:.8mm;padding:2.2mm 3mm 1.8mm;box-shadow:0 .5mm 1.2mm rgba(0,0,0,.2)}
+.lt-sig{display:block;text-align:right;color:var(--red);letter-spacing:.08em}
+.cr{font-family:var(--hei);font-size:5.2pt;color:#9a8f7c;letter-spacing:0;font-style:normal}
+.polaroid .cap .cr{display:block;margin-top:.4mm;font-size:5pt}
+.pf figcaption .cr{display:block}

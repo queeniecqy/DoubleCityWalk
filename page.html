@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南·北札記｜手帳編輯器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- 樣式：依用途分開，要改哪裡就開哪個檔 -->
+<link rel="stylesheet" href="css/tokens.css?v=9">   <!-- 顏色、字體變數 -->
+<link rel="stylesheet" href="css/paper.css?v=9">    <!-- 封面、封底、內頁紙張 -->
+<link rel="stylesheet" href="css/content.css?v=9">  <!-- 內頁文字、表格、照片對比 -->
+<link rel="stylesheet" href="css/blocks.css?v=9">   <!-- 票卡、拍立得、文字框等元件 -->
+<link rel="stylesheet" href="css/editor.css?v=9">   <!-- 編輯器介面（不會印出） -->
+<link rel="stylesheet" href="css/print.css?v=9">    <!-- 匯出 PDF 的版面 -->
+</head>
+<body class="editing">
+
+<!-- ================= 頂列 ================= -->
+<header class="topbar">
+  <div class="brand">南·北札記<small>手帳編輯器</small></div>
+  <button class="btn" id="bUndo" title="復原 Ctrl+Z">↶ 復原</button>
+  <button class="btn" id="bRedo" title="重做 Ctrl+Shift+Z">↷ 重做</button>
+  <span class="sep"></span>
+  <button class="btn" id="bPreview" title="隱藏所有編輯框，看成品">👁 預覽</button>
+  <button class="btn" id="bSpread" title="左右對頁排列">對頁</button>
+  <span class="sep"></span>
+  <button class="btn sm" id="bZoomOut">－</button>
+  <span class="zoomval" id="zoomval">100%</span>
+  <button class="btn sm" id="bZoomIn">＋</button>
+  <button class="btn sm" id="bFit">符合寬度</button>
+  <span class="sp"></span>
+  <span id="status"></span>
+  <button class="btn" id="bMore">備份 ▾</button>
+  <button class="btn primary" id="bPDF">⬇ 匯出 PDF</button>
+</header>
+<div class="menu" id="menuMore" hidden style="position:fixed;left:auto;right:150px;top:52px;bottom:auto;width:220px">
+  <button data-a="backup">💾 下載備份檔（含圖片）<small>換電腦、或怕資料遺失時用</small></button>
+  <button data-a="restore">📂 載入備份檔</button>
+  <button data-a="old">↩ 取回舊版內容<small>換成「台北來信」版之前的內容</small></button>
+  <button data-a="reset" style="color:#ff9d93">↺ 重置為最初版本</button>
+</div>
+
+<!-- ================= 左側：頁面 / 元件 / 圖片 ================= -->
+<aside class="side">
+  <div class="tabs">
+    <button class="on" data-pane="paneP">頁面</button>
+    <button data-pane="paneB">元件</button>
+    <button data-pane="paneI">圖片</button>
+  </div>
+  <div class="tabpane on" id="paneP"></div>
+  <div class="tabpane" id="paneB"></div>
+  <div class="tabpane" id="paneI"></div>
+  <div class="side-foot">
+    <div class="menu" id="menuAdd" hidden></div>
+    <button class="btn primary" id="bAddPage">＋ 新增頁面</button>
+  </div>
+</aside>
+
+<!-- ================= 中央：畫布 ================= -->
+<main id="view">
+  <div id="sizer">
+    <div id="book">
+      <div id="pages"><!-- 各頁由 js/pages/*.js 與已存檔內容產生 --></div>
+      <div id="marq" hidden></div>
+      <div id="sel" hidden>
+        <div class="bar">
+          <div class="tag" data-h="tag" title="按住拖曳移動">✥ <span></span></div>
+          <button class="q" data-q="dup" title="複製">⧉</button>
+          <button class="q del" data-q="del" title="刪除這個元件">🗑 刪除</button>
+        </div>
+        <div class="stem"></div>
+        <i class="h rot" data-h="rot" title="拖曳旋轉（Shift 每 15° 吸附）"></i>
+        <i class="h e" data-h="e" title="拖曳調整寬度"></i>
+        <i class="h se" data-h="se" title="拖曳縮放"></i>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 右側：檢查面板 ================= -->
+<aside class="insp" id="insp"></aside>
+
+<div id="toast"></div>
+
+<!-- ================= 匯出 PDF 對話框 ================= -->
+<dialog id="dlgPdf">
+  <div class="dh">匯出 PDF</div>
+  <div class="db">
+    <label><input type="radio" name="scope" value="all" checked> 整本（封面＋內頁＋封底）</label>
+    <label><input type="radio" name="scope" value="inner"> 只匯出內頁</label>
+    <label><input type="radio" name="scope" value="cur"> 只匯出目前這一頁</label>
+    <p style="margin:10px 0 2px">按下「開始匯出」後，在瀏覽器的列印視窗請照這樣設定：</p>
+    <ol>
+      <li>目的地：<b>另存為 PDF</b></li>
+      <li>紙張大小：<b>A5</b>（已自動帶入）</li>
+      <li>邊界：<b>無</b>　／　縮放：<b>預設 100%</b></li>
+      <li>展開「更多設定」→ 勾選<b>背景圖形</b>（紙張底色、封面綠色才會出現）</li>
+    </ol>
+  </div>
+  <div class="df"><button class="btn" id="pdfCancel">取消</button><button class="btn primary" id="pdfGo">開始匯出</button></div>
+</dialog>
+
+<!-- ================= 腳本（依序載入，皆為一般 script，可直接雙擊開啟） ================= -->
+<script src="js/core.js?v=9"></script>
+<script src="js/storage.js?v=9"></script>
+<script src="js/assets.js?v=9"></script>
+<script src="js/blocks-tickets.js?v=9"></script>   <!-- 票卡 HTML 範本 -->
+<script src="js/blocks.js?v=9"></script>           <!-- 元件目錄 -->
+<script src="js/pages/kit.js?v=9"></script>           <!-- 頁面積木（用元件拼頁面） -->
+<script src="js/pages/10-cover.js?v=9"></script>
+<script src="js/pages/20-intro.js?v=9"></script>       <!-- 故事開場、雙城課表 -->
+<script src="js/pages/30-sites.js?v=9"></script>       <!-- 七封信、七個站點 -->
+<script src="js/pages/80-end.js?v=9"></script>
+<script src="js/pages/90-back.js?v=9"></script>
+<script src="js/pages/types.js?v=9"></script>          <!-- 可新增的頁型 -->
+<script src="js/doc.js?v=9"></script>              <!-- 頁面順序、編頁、存檔、復原 -->
+<script src="js/stage.js?v=9"></script>            <!-- 縮放與目前頁 -->
+<script src="js/selection.js?v=9"></script>        <!-- 選取、拖曳、旋轉、縮放 -->
+<script src="js/intake.js?v=9"></script>           <!-- 拖入圖片、貼上、從元件庫拖放 -->
+<script src="js/inspector.js?v=9"></script>        <!-- 右側面板 -->
+<script src="js/sidebar.js?v=9"></script>          <!-- 左側欄 -->
+<script src="js/export.js?v=9"></script>           <!-- PDF 與備份 -->
+<script src="js/main.js?v=9"></script>
+</body>
+</html>

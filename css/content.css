@@ -1,0 +1,60 @@
+/* 內頁流式內容：標題、故事、照片對比、表格、留念區、明信片 */
+.st-title{font-family:var(--kai);font-weight:700;font-size:19pt;margin:4mm 0 0;color:var(--ink);display:flex;align-items:center;gap:3mm}
+.st-title i{font-style:normal;color:var(--red);font-size:14pt}
+.st-sub{font-size:7.5pt;color:var(--gray);margin-top:1mm;letter-spacing:.15em}
+.story{font-family:var(--kai);font-style:italic;color:#837b70;font-size:9.6pt;line-height:1.85;margin:3mm 0;padding-left:3mm;border-left:.6mm solid rgba(125,118,107,.35)}
+.story.radio::before{content:"📻 FM 1930　";font-style:normal;font-family:var(--hei);font-size:7pt;color:var(--green);letter-spacing:.1em}
+.intro{font-family:var(--hei);font-size:8pt;line-height:1.65;color:#1f1d1a}
+.intro h4{font-size:8.6pt;margin:0 0 .8mm;color:var(--green-d)}
+.intro p{margin:0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.sec{font-family:var(--kai);font-size:12pt;margin:4mm 0 2mm;color:var(--green-d);letter-spacing:.2em}
+.sec::before{content:"■ ";color:var(--red);font-size:8pt}
+.footnote{position:absolute;bottom:11mm;left:14mm;right:11mm;font-size:6.3pt;color:#9a8f7c}
+.ph-note{color:#a39886}
+/* 照片對比 */
+.cmp{display:grid;grid-template-columns:5mm 1fr 1fr;gap:2mm 3mm;align-items:center;margin-top:2mm}
+.cmp-h{font-family:var(--kai);font-weight:700;font-size:9pt;text-align:center;color:var(--green-d)}
+.cmp-r{font-family:var(--kai);font-weight:700;font-size:10pt;color:var(--red);text-align:center;writing-mode:vertical-rl}
+.pf{position:relative;margin:0;background:#fbf7ee;padding:1.3mm 1.3mm .8mm;box-shadow:0 .5mm 1.2mm rgba(0,0,0,.25)}
+.pf::before,.pf::after{content:"";position:absolute;width:0;height:0;border-style:solid;z-index:2}
+.pf::before{top:-.4mm;left:-.4mm;border-width:4mm 4mm 0 0;border-color:#3b3530 transparent transparent transparent;opacity:.8}
+.pf::after{bottom:-.4mm;right:-.4mm;border-width:0 0 4mm 4mm;border-color:transparent transparent #3b3530 transparent;opacity:.8}
+.pf figcaption{font-size:6.3pt;color:var(--gray);text-align:center;margin-top:.6mm;min-height:3mm}
+.photo{position:relative;width:100%;height:30mm;background:#d9cdb2;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2mm,transparent 2mm 4mm);overflow:hidden;cursor:pointer}
+.photo img{display:none;width:100%;height:100%;object-fit:cover}
+.photo.has-img img{display:block}
+.photo.has-img .ph-hint{display:none}
+.old .photo img{filter:sepia(.55) contrast(1.05) brightness(.97)}
+.ph-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:6.8pt;color:#8a7d64;padding:2mm;line-height:1.4}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:7.4pt;line-height:1.45}
+.tbl th,.tbl td{border:.25mm solid rgba(31,122,87,.55);padding:1mm 1.4mm;vertical-align:top}
+.tbl th{background:rgba(31,122,87,.10);color:var(--green-d);font-family:var(--kai);font-size:8.6pt}
+.tbl td.c{text-align:center;color:var(--red);font-weight:700}
+.tbl td.k{font-family:var(--kai);font-weight:700;color:var(--green-d);white-space:nowrap}
+.tbl tr.day td{background:rgba(184,50,42,.08);font-family:var(--kai);font-weight:700;color:var(--red);text-align:center;letter-spacing:.3em}
+.task{margin-top:3mm;font-size:8pt;background:rgba(255,255,255,.35);border:.3mm dashed var(--green);padding:2mm 3mm;border-radius:1.5mm}
+.task b{font-family:var(--kai);color:var(--red);margin-right:2mm}
+
+/* 留念區與書寫線 */
+.zone{position:absolute;left:14mm;right:11mm;border:.4mm dashed rgba(125,100,60,.55);border-radius:2mm}
+.even .zone{left:11mm;right:14mm}
+.zone-l{position:absolute;top:-2.4mm;left:4mm;background:var(--paper);padding:0 2mm;font-size:6.8pt;color:#9a8a6a;letter-spacing:.15em}
+.wl{background-image:repeating-linear-gradient(transparent 0 6.3mm,rgba(110,85,45,.35) 6.3mm 6.6mm);line-height:6.6mm;min-height:13.2mm;font-family:var(--wenkai);font-size:9.5pt;color:#333;padding:0 1mm}
+.wl-t{font-family:var(--kai);font-size:8.5pt;color:var(--green-d);margin-top:3mm}
+.field{display:flex;align-items:flex-end;gap:2mm;margin-top:3.5mm;font-family:var(--kai);font-size:10pt;color:var(--green-d)}
+.field .ln{flex:1;border-bottom:.3mm solid rgba(110,85,45,.6);min-height:6mm;font-family:var(--wenkai);color:#333;padding:0 1mm}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}
+.stp{aspect-ratio:1;border:.4mm dashed rgba(184,50,42,.55);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--kai);font-size:8pt;color:rgba(184,50,42,.75);text-align:center}
+.stp small{font-family:var(--hei);font-size:5.5pt;color:#a8987c;margin-top:1mm}
+
+/* 明信片 */
+.postcard{margin-top:3mm;background:#f8f1de;border:.3mm solid #b9a77f;padding:4mm;display:grid;grid-template-columns:1fr .3mm 38mm;gap:4mm;height:70mm;box-shadow:0 .6mm 1.5mm rgba(0,0,0,.2);position:relative}
+.postcard::before{content:"POST CARD　明 信 片";position:absolute;top:1.6mm;left:4mm;font-size:6.5pt;letter-spacing:.3em;color:#8d7b55}
+.pc-div{background:#b9a77f}
+.pc-l{padding-top:3mm}
+.pc-stamp{width:24mm;height:28mm;margin-left:auto;border:.4mm dashed #b9a77f;display:flex;align-items:center;justify-content:center;font-size:6.5pt;color:#a3926c;text-align:center;line-height:1.5}
+.pc-addr{margin-top:5mm;font-family:var(--kai);font-size:8pt;color:#6b5c3c}
+.pc-addr div{border-bottom:.25mm solid #b9a77f;padding:1.5mm 0 .5mm;min-height:6mm}
