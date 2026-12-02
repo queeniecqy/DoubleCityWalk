@@ -125,3 +125,59 @@
 .cr{font-family:var(--hei);font-size:5.2pt;color:#9a8f7c;letter-spacing:0;font-style:normal}
 .polaroid .cap .cr{display:block;margin-top:.4mm;font-size:5pt}
 .pf figcaption .cr{display:block}
+
+/* ===== 上車票・站名：每到一站檢一次票，票面是景點名，下方 7 個剪票孔（點一下剪孔） ===== */
+.tk-stop{width:46mm;height:25mm;background:#f2c7c0;color:#9c2c2a;font-family:var(--kai);border-radius:.8mm;box-shadow:0 .6mm 1.4mm rgba(0,0,0,.3);background-image:var(--noise)}
+.tk-stop.blue{background-color:#a8cbe0;color:#1d4b76}
+.ts-in{position:absolute;inset:1.1mm;border:.3mm solid currentColor;display:flex}
+.ts-stub{width:8mm;border-right:.3mm dashed currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}
+.ts-stub small{font-size:5pt;font-family:var(--hei)}
+.ts-stub b{font-size:15pt}
+.ts-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:.7mm 1.3mm .5mm}
+.ts-co{font-size:4.6pt;font-family:var(--hei);font-weight:700;letter-spacing:.06em;white-space:nowrap;text-align:center}
+.ts-name{font-size:12.5pt;font-weight:700;letter-spacing:.08em;white-space:nowrap;text-align:center;line-height:1.15}
+.ts-punch{display:flex;gap:.5mm;height:4mm}
+.ts-punch .punch{flex:1;border:.2mm solid currentColor;font-size:4.4pt}
+.ts-punch .punch:last-child{border-bottom:.2mm solid currentColor}
+.ts-no{font-family:"Courier New",monospace;font-size:5pt;text-align:center;color:#222;letter-spacing:.04em}
+
+/* ===== 兩地對照卡 ===== */
+.vs-card{position:relative;box-sizing:border-box;border-radius:2mm;padding:6.6mm 2.6mm 2mm;background:rgba(255,255,255,.42);border:.35mm solid var(--c);font-family:var(--hei);overflow:hidden}
+.vs-card.nj{--c:var(--green)}
+.vs-card.tp{--c:var(--red)}
+.vs-tag{position:absolute;top:0;left:0;background:var(--c);color:#fff;font-family:var(--kai);font-weight:700;font-size:7.8pt;letter-spacing:.12em;padding:.7mm 3.2mm;border-radius:0 0 2mm 0}
+.vs-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.6mm;color:var(--c);line-height:1.1}
+.vs-big b{font-family:var(--kai);font-size:21pt;letter-spacing:.02em}
+.vs-big.t b{font-size:15pt;letter-spacing:.08em}
+.vs-big small{font-size:6.6pt;color:#6f685c;line-height:1.3}
+.vs-chips{display:flex;flex-wrap:wrap;gap:.9mm;margin-top:1.4mm}
+.vs-chips span{font-size:6.4pt;line-height:1.2;padding:.5mm 1.7mm;border:.25mm solid var(--c);border-radius:3mm;color:#2b2723;background:rgba(255,255,255,.6)}
+.vs-badge{width:8mm;height:8mm;border-radius:50%;background:var(--red);color:#fff;font:700 6.4pt/8mm var(--hei);text-align:center;box-shadow:0 0 0 .8mm var(--paper)}
+.vs-same{box-sizing:border-box;display:flex;align-items:center;gap:2.4mm;background:linear-gradient(90deg,rgba(242,197,49,.6),rgba(242,197,49,.2));border-radius:1.5mm;padding:1.3mm 3mm 1.3mm 1.6mm;font-family:var(--kai);font-size:8pt;color:var(--ink);line-height:1.4}
+.vs-same b{flex:none;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--green-d);color:#fff;font-size:7.6pt;text-align:center;line-height:5.6mm}
+
+/* ===== 民國南京舊公車票（江南汽車公司客票）：取代上面較新的 .tk-bus / .tk-stop ===== */
+.tk-old{--bg:#dfd5ba;--ink:#2a2724;width:22mm;height:58mm;background-color:var(--bg);color:var(--ink);font-family:var(--kai);border-radius:.3mm;
+  background-image:var(--noise),linear-gradient(180deg,rgba(255,255,255,.14),rgba(90,60,20,.10));box-shadow:0 .5mm 1.3mm rgba(0,0,0,.32),inset 0 0 1.6mm rgba(120,90,40,.25)}
+.tk-old::before{content:"";position:absolute;top:.9mm;left:50%;width:1.2mm;height:1.2mm;margin-left:-.6mm;background:rgba(40,30,20,.55);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tk-old.c1{--bg:#dfd5ba;--ink:#2a2724}
+.tk-old.c2{--bg:#efe0d4;--ink:#c0463f}
+.tk-old.c3{--bg:#cf7f79;--ink:#34191a}
+.tk-old.c4{--bg:#cfd7b6;--ink:#46663a}
+.tk-old.c5{--bg:#a1c5d8;--ink:#1d3b52}
+.tk-old.c6{--bg:#cfc0d1;--ink:#3d2a45}
+.tk-old.c7{--bg:#a3d5ca;--ink:#1f4a44}
+.to-in{position:absolute;left:1.1mm;right:1.1mm;top:3.2mm;bottom:5.4mm;border:.3mm solid currentColor;display:flex;flex-direction:column}
+.to-head{display:flex;align-items:center;justify-content:space-between;border-bottom:.3mm solid currentColor;padding:.3mm .6mm}
+.to-head small{font-size:4pt;font-family:var(--hei);line-height:1}
+.to-head b{font-size:8.5pt;letter-spacing:.3em;margin-right:-.3em;line-height:1.1}
+.to-body{flex:1;display:flex;min-height:0}
+.to-body .tk-col{width:3.4mm}
+.to-body .punch{font-size:4.6pt;border-bottom:.2mm solid currentColor}
+.to-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:.8mm 0 .6mm;text-align:center}
+.to-co{font-size:3.6pt;line-height:1.35;font-family:var(--hei);font-weight:700;letter-spacing:.05em}
+.to-big{writing-mode:vertical-rl;font-size:15pt;font-weight:700;letter-spacing:.1em;line-height:1;color:var(--ink);-webkit-text-stroke:.18mm currentColor}
+.to-big.long{font-size:9pt;letter-spacing:.03em}
+.to-code{font-size:6.2pt;font-family:var(--hei);font-weight:700}
+.to-void{font-size:3.5pt;line-height:1.3;font-family:var(--hei);border-top:.2mm solid currentColor;padding-top:.3mm;width:100%}
+.to-no{position:absolute;left:0;right:0;bottom:1.1mm;text-align:center;font-family:"Courier New",monospace;font-size:7pt;letter-spacing:.06em;color:rgba(40,36,30,.78)}

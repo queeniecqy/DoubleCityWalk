@@ -12,7 +12,7 @@
        <div class="pc-addr"><div class="ed">寄往：另一座城市</div><div class="ed"></div><div class="ed"></div></div></div>`),
     K.zone('留念區｜貼上車票、拍立得',14,135,123,62),
     K.ticket('bus',20,142,{r:-6}),
-    K.ticket('njrail',48,150,{r:-4}),
+    K.ticket('tpbus',50,152,{r:-3}),
     K.polaroid({x:96,y:142,r:5,s:.85,cap:'旅程最後一張'}),
   ])});
 })();

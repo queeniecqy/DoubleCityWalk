@@ -6,6 +6,7 @@
   const reg = d => { D[d.key] = d; };
 
   /* ---------- 票卡 ---------- */
+  reg({key:'stop',    group:'票卡', label:'上車票・站名', icon:'🚏', resize:'s', html:T.stop});
   reg({key:'bus',     group:'票卡', label:'巴士票・粉', icon:'🎫', resize:'s', html:T.bus});
   reg({key:'busb',    group:'票卡', label:'巴士票・藍', icon:'🎟', resize:'s', html:T.busb});
   reg({key:'rail',    group:'票卡', label:'臺鐵車票',   icon:'🚆', resize:'s', html:T.rail});

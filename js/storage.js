@@ -27,11 +27,11 @@
   };
 
   // 文件存取：只存「頁面清單」，圖片另存 assets
-  NB.CONTENT_VER = 2;     // 內容版本：1 = 最初版，2 = 「台北來信」行程版。版本變了，舊存檔會另存一份、改載新版
+  NB.CONTENT_VER = 4;     // 內容版本：1 = 最初版，2 = 台北來信初版，3 = 加上票券與對照卡，4 = 票券改成民國舊車票樣式。版本變了，舊存檔會另存一份、改載新版
   NB.store = {
     async load(){ try{ const d = await NB.db.get('kv','doc'); return d && d.pages && d.pages.length ? d : null; }catch(e){ console.warn('讀取失敗',e); return null; } },
-    async keepOld(doc){ try{ await NB.db.put('kv',doc,'doc-v1'); }catch(e){ console.warn('舊版備存失敗',e); } },
-    async loadOld(){ try{ const d = await NB.db.get('kv','doc-v1'); return d && d.pages && d.pages.length ? d : null; }catch(e){ return null; } },
+    async keepOld(doc){ try{ await NB.db.put('kv',doc,'doc-v'+(doc.v||1)); }catch(e){ console.warn('舊版備存失敗',e); } },
+    async loadOld(){ try{ for(let v=NB.CONTENT_VER-1; v>=1; v--){ const d = await NB.db.get('kv','doc-v'+v); if(d && d.pages && d.pages.length) return d; } }catch(e){} return null; },
     async save(pages){
       try{ await NB.db.put('kv',{v:NB.CONTENT_VER,saved:Date.now(),pages},'doc'); return true; }
       catch(e){ console.warn('儲存失敗',e); return false; }
