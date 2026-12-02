@@ -5,7 +5,7 @@
   await NB.assets.init();
   let saved = await NB.store.load(), upgraded = false;
   if(saved && (saved.v||1) < NB.CONTENT_VER){ await NB.store.keepOld(saved); saved = null; upgraded = true; }   // 舊版存檔另存一份，改載新版內容
-  D.build(saved ? saved.pages : NB.pages.defs.map(d=>({pid:d.pid, html:d.html})));
+  D.build(saved ? saved.pages : (NB.pages.snapshot || NB.pages.defs.map(d=>({pid:d.pid, html:d.html}))));
   D.setEditing(true);
   const first = D.pages()[1] || D.pages()[0];
   NB.stage.setCur(first,true);
